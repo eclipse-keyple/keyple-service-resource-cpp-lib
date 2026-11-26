@@ -13,6 +13,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include <memory>
 
 #include "keyple/core/service/Plugin.hpp"
@@ -71,7 +72,7 @@ public:
      * @return A not null reference.
      * @since 2.0.0
      */
-    std::shared_ptr<CardReader> 
+    std::shared_ptr<CardReader>
     getReader() const;
 
     /**
@@ -80,7 +81,7 @@ public:
      * @return A not null reference.
      * @since 2.0.0
      */
-    std::shared_ptr<Plugin> 
+    std::shared_ptr<Plugin>
     getPlugin() const;
 
     /**
@@ -89,7 +90,7 @@ public:
      * @return An empty collection if there's no card resources.
      * @since 2.0.0
      */
-    const std::vector<std::shared_ptr<CardResourceAdapter>>& 
+    const std::vector<std::shared_ptr<CardResourceAdapter>>&
     getCardResources() const;
 
     /**
@@ -99,7 +100,7 @@ public:
      * @return True if the reader manager is active.
      * @since 2.0.0
      */
-    bool 
+    bool
     isActive() const;
 
     /**
@@ -107,7 +108,7 @@ public:
      *
      * @since 2.0.0
      */
-    void 
+    void
     activate();
 
     /**
@@ -142,7 +143,7 @@ public:
      *        not the same smart card than the provided one.
      * @since 2.0.0
      */
-    bool 
+    bool
     lock(
         std::shared_ptr<CardResource> cardResource,
         std::shared_ptr<CardResourceProfileExtension> extension);
@@ -175,7 +176,7 @@ private:
      * The associated reader
      */
     std::shared_ptr<CardReader> mReader;
-    
+
     /**
      * The associated reader's extension
      */
