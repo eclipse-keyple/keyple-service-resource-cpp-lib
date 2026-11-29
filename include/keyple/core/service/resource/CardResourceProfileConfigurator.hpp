@@ -13,6 +13,8 @@
 
 #pragma once
 
+#include <cstdint>
+
 #include "keyple/core/service/Plugin.hpp"
 #include "keyple/core/service/resource/KeypleServiceResourceExport.hpp"
 #include "keyple/core/service/resource/spi/CardResourceProfileExtension.hpp"
@@ -60,7 +62,7 @@ public:
          * @throw IllegalArgumentException If one or more plugin are null or
          *        empty.
          * @throw IllegalStateException If one or more plugins are not
-         *        previously configured (performed by the method 
+         *        previously configured (performed by the method
          *        CardResourceServiceConfigurator::configure()).
          * @since 2.0.0
          */

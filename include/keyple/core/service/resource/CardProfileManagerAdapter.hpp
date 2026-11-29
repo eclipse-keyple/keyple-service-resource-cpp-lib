@@ -13,6 +13,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include <memory>
 #include <vector>
 
@@ -53,7 +54,7 @@ public:
      */
     CardProfileManagerAdapter(
         std::shared_ptr<CardResourceProfileConfigurator> cardProfile,
-        std::shared_ptr<CardResourceServiceConfiguratorAdapter> 
+        std::shared_ptr<CardResourceServiceConfiguratorAdapter>
             globalConfiguration);
 
     /**
@@ -63,7 +64,7 @@ public:
      * @param cardResource The card resource to remove.
      * @since 2.0.0
      */
-    void 
+    void
     removeCardResource(std::shared_ptr<CardResource> cardResource);
 
     /**
@@ -74,7 +75,7 @@ public:
      * @param readerManager The reader manager to use.
      * @since 2.0.0
      */
-    void 
+    void
     onReaderConnected(std::shared_ptr<ReaderManagerAdapter> readerManager);
 
     /**
@@ -84,7 +85,7 @@ public:
      * @param readerManager The reader manager to use.
      * @since 2.0.0
      */
-    void 
+    void
     onCardInserted(std::shared_ptr<ReaderManagerAdapter> readerManager);
 
     /**
@@ -95,7 +96,7 @@ public:
      * @return Null if there is no card resource available.
      * @since 2.0.0
      */
-    std::shared_ptr<CardResource> 
+    std::shared_ptr<CardResource>
     getCardResource();
 
 private:
@@ -113,7 +114,7 @@ private:
     /**
      * The global configuration of the card resource service
      */
-    std::shared_ptr<CardResourceServiceConfiguratorAdapter> 
+    std::shared_ptr<CardResourceServiceConfiguratorAdapter>
         mGlobalConfiguration;
 
     /**
@@ -232,11 +233,11 @@ private:
     getPoolCardResource();
 
     /**
-     * 
+     *
      */
     static void
     releaseReaderSilently(
-        std::shared_ptr<PoolPlugin> poolPlugin, 
+        std::shared_ptr<PoolPlugin> poolPlugin,
         std::shared_ptr<CardReader> reader);
 };
 

@@ -13,6 +13,7 @@
 
 #pragma once
 
+#include <cstdint>
 #include <memory>
 #include <vector>
 
@@ -56,7 +57,7 @@ public:
      * @since 2.0.0
      */
     CardResourceServiceConfigurator&
-    withPlugins(std::shared_ptr<PluginsConfigurator> pluginsConfigurator) 
+    withPlugins(std::shared_ptr<PluginsConfigurator> pluginsConfigurator)
         override;
 
     /**
@@ -84,7 +85,7 @@ public:
      *
      * @since 2.0.0
      */
-    CardResourceServiceConfigurator& 
+    CardResourceServiceConfigurator&
     withBlockingAllocationMode(
         const int cycleDurationMillis, const int timeoutMillis) override;
 
@@ -93,7 +94,7 @@ public:
      *
      * @since 2.0.0
      */
-    void 
+    void
     configure() override;
 
     /**
@@ -110,7 +111,7 @@ public:
      * @return A not null list.
      * @since 2.0.0
      */
-    const std::vector<std::shared_ptr<Plugin>>& 
+    const std::vector<std::shared_ptr<Plugin>>&
     getPlugins() const;
 
     /**
@@ -126,7 +127,7 @@ public:
      * @return A not null reference.
      * @since 2.0.0
      */
-    AllocationStrategy 
+    AllocationStrategy
     getAllocationStrategy() const;
 
     /**
@@ -134,7 +135,7 @@ public:
      * @return 0 if no usage timeout is set.
      * @since 2.0.0
      */
-    int 
+    int
     getUsageTimeoutMillis() const;
 
     /**
@@ -142,7 +143,7 @@ public:
      * @return A not null list.
      * @since 2.0.0
      */
-    const std::vector<std::shared_ptr<PoolPlugin>>& 
+    const std::vector<std::shared_ptr<PoolPlugin>>&
     getPoolPlugins() const;
 
     /**
@@ -150,7 +151,7 @@ public:
      * @return True if pool plugins are prior to regular plugins.
      * @since 2.0.0
      */
-    bool 
+    bool
     isUsePoolFirst() const;
 
     /**
@@ -167,7 +168,7 @@ public:
      * @return A not null boolean.
      * @since 2.0.0
      */
-    bool 
+    bool
     isBlockingAllocationMode() const;
 
     /**
@@ -175,7 +176,7 @@ public:
      * @return A positive int.
      * @since 2.0.0
      */
-    int 
+    int
     getCycleDurationMillis() const;
 
     /**
@@ -183,7 +184,7 @@ public:
      * @return A positive int.
      * @since 2.0.0
      */
-    int 
+    int
     getTimeoutMillis() const;
 
 private:
@@ -244,7 +245,7 @@ private:
      * @param plugins The origin collection.
      * @return A not null list
      */
-    static const std::vector<std::shared_ptr<PoolPlugin>> 
+    static const std::vector<std::shared_ptr<PoolPlugin>>
     extractPoolPlugins(
         const std::vector<std::shared_ptr<Plugin>>& plugins);
 
@@ -255,8 +256,8 @@ private:
      * @param plugins The reference collection.
      * @return A not null collection.
      */
-    const std::vector<std::shared_ptr<ConfiguredPlugin>> 
-    getConfiguredPlugins(const std::vector<std::shared_ptr<Plugin>>& plugins) 
+    const std::vector<std::shared_ptr<ConfiguredPlugin>>
+    getConfiguredPlugins(const std::vector<std::shared_ptr<Plugin>>& plugins)
         const;
 };
 
